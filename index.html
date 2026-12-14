@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Vật lí 12 – HKI</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#2457d6;--line:#e3e8f0;--green:#16845b;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#173b91,#3678db);color:white;padding:30px 18px}
+header .wrap,main{max-width:1050px;margin:auto}h1{margin:0 0 8px;font-size:clamp(25px,4vw,36px)}header p{margin:0;color:#e7efff}
+main{padding:22px 16px 60px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:650}
+button.secondary{background:#e8eefb;color:#2149a6}button.ghost{background:white;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}.tab.active{background:#173b91;color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #18294a08}
+h2{font-size:23px;margin:0 0 12px}h3{font-size:18px;margin:18px 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.formula{background:#f0f4ff;border-left:4px solid var(--blue);padding:10px 13px;border-radius:8px;margin:10px 0;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.topic{border:1px solid var(--line);padding:14px;border-radius:12px;background:#fbfcff}
+label{display:block;font-weight:650;margin:8px 0 5px}select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;width:100%}
+.option{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);margin:9px 0;padding:12px 14px;font-weight:500}
+.option.selected{border:2px solid var(--blue);background:#f2f6ff}.option.correct{border:2px solid var(--green);background:#edfaf4}.option.wrong{border:2px solid var(--red);background:#fff1f2}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;background:#f1f4f9}.feedback.good{background:#eaf8f1}.feedback.bad{background:#fff0f1}
+.bar{height:9px;background:#e7ebf2;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--blue);width:0}
+.kpi{font-size:28px;font-weight:800}.hidden{display:none!important}.questiontop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);padding:25px}
+.small{font-size:14px}.pill{display:inline-block;background:#eaf0ff;color:#234ca9;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+@media(max-width:600px){.panel{padding:15px}header{padding:24px 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Ôn tập Vật lí 12 – Cuối học kì I</h1><p>Hệ thống lý thuyết, luyện trắc nghiệm, giải thích đáp án và theo dõi tiến độ.</p></div></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="home">Tổng quan</button>
+<button class="tab secondary" data-tab="theory">Lý thuyết</button>
+<button class="tab secondary" data-tab="quiz">Luyện tập</button>
+<button class="tab secondary" data-tab="mistakes">Câu cần ôn</button>
+</div>
+<section id="home" class="view">
+<div class="panel"><h2>Lộ trình ôn tập</h2><p>Học theo thứ tự: hiểu khái niệm → ghi nhớ công thức → nhận dạng quá trình → luyện bài tính → làm đề trộn.</p>
+<div class="grid">
+<div class="topic"><b>1. Cấu tạo chất & khí lí tưởng</b><p class="muted">Phân tử, va chạm, áp suất, mô hình khí lí tưởng.</p></div>
+<div class="topic"><b>2. Nhiệt học</b><p class="muted">Nhiệt dung riêng, nóng chảy, hóa hơi, cân bằng nhiệt.</p></div>
+<div class="topic"><b>3. Nhiệt động lực học</b><p class="muted">Nội năng, nhiệt lượng, công, nguyên lí I.</p></div>
+<div class="topic"><b>4. Các định luật chất khí</b><p class="muted">Đẳng nhiệt, đẳng áp, đẳng tích.</p></div>
+<div class="topic"><b>5. Phương trình trạng thái</b><p class="muted">Kết hợp p, V, T và lượng khí.</p></div>
+<div class="topic"><b>6. Động học phân tử</b><p class="muted">Động năng trung bình, tốc độ căn quân phương, số phân tử.</p></div>
+</div></div>
+<div class="panel"><h2>Tiến độ luyện tập</h2><div class="grid"><div><div class="kpi" id="attempted">0</div><div class="muted">Lượt trả lời</div></div><div><div class="kpi" id="accuracy">—</div><div class="muted">Tỉ lệ đúng</div></div><div><div class="kpi" id="saved">0</div><div class="muted">Câu cần ôn</div></div></div><div class="bar" style="margin-top:14px"><span id="progress"></span></div><p class="small muted">Tiến độ được lưu trong trình duyệt trên thiết bị này.</p></div>
+<div class="panel"><h2>Cách ôn hiệu quả</h2><ol><li>Đọc lý thuyết và tự viết lại công thức từ trí nhớ.</li><li>Làm từng chủ đề trước khi làm đề trộn.</li><li>Sau mỗi câu sai, đọc giải thích và làm lại sau một lượt.</li><li>Cuối cùng chọn chế độ đề trộn để kiểm tra khả năng nhận dạng.</li></ol><button onclick="go('theory')">Bắt đầu học lý thuyết</button> <button class="secondary" onclick="go('quiz')">Làm bài ngay</button></div>
+</section>
+<section id="theory" class="view hidden">
+<div class="panel"><h2>1. Cấu tạo chất và thuyết động học phân tử</h2>
+<h3>Các ý cơ bản</h3><ul><li>Chất được cấu tạo từ các hạt riêng biệt gọi là nguyên tử, phân tử.</li><li>Các phân tử chuyển động không ngừng; nhiệt độ càng cao, chuyển động nhiệt trung bình càng nhanh.</li><li>Giữa các phân tử có lực tương tác. Ở chất khí loãng, khoảng cách giữa các phân tử lớn so với kích thước phân tử nên có thể bỏ qua lực tương tác, trừ lúc va chạm.</li><li>Phân tử khí chuyển động hỗn loạn; va chạm với thành bình tạo nên áp suất khí.</li><li>Khí không có hình dạng và thể tích riêng, dễ bị nén và chiếm toàn bộ thể tích bình.</li></ul>
+<h3>Khí lí tưởng</h3><p>Coi phân tử là chất điểm; thể tích riêng của phân tử không đáng kể so với thể tích bình; các phân tử chỉ tương tác đáng kể khi va chạm.</p>
+<div class="formula">p = (1/3) n m v²<sub>rms</sub> = (2/3)nW<sub>đ</sub></div><p>n là mật độ phân tử (số phân tử trên một đơn vị thể tích), m là khối lượng một phân tử, v<sub>rms</sub> là tốc độ căn quân phương, W<sub>đ</sub> là động năng tịnh tiến trung bình.</p>
+<div class="formula">W<sub>đ</sub> = (3/2)kT &nbsp;&nbsp; ; &nbsp;&nbsp; R = N<sub>A</sub>k</div><p>k là hằng số Boltzmann; T phải tính bằng kelvin.</p>
+<h3>Nhận dạng câu hỏi</h3><ul><li>Hỏi vì sao khí gây áp suất: do phân tử va chạm thành bình.</li><li>Hỏi phát biểu sai: phân tử khí không dao động quanh vị trí cân bằng như mô hình chất rắn; giữa hai va chạm, trong mô hình lí tưởng, chúng chuyển động thẳng đều.</li><li>Nếu T tăng gấp a lần: W<sub>đ</sub> tăng a lần; v<sub>rms</sub> tăng √a lần.</li></ul></div>
+<div class="panel"><h2>2. Nhiệt độ và nhiệt lượng</h2>
+<h3>Đổi nhiệt độ</h3><div class="formula">T(K) = t(°C) + 273 &nbsp;&nbsp; ; &nbsp;&nbsp; t = T − 273</div><p>Trong các định luật chất khí, luôn dùng nhiệt độ tuyệt đối T (kelvin), không thay trực tiếp nhiệt độ Celsius vào tỉ số.</p>
+<h3>Nhiệt lượng làm thay đổi nhiệt độ</h3><div class="formula">Q = mcΔt</div><p>m: khối lượng (kg); c: nhiệt dung riêng (J/kg.K); Δt = t₂ − t₁. Khi vật nóng lên, Q nhận dương theo quy ước nhiệt lượng vật nhận.</p>
+<h3>Nóng chảy và đông đặc</h3><div class="formula">Q = mλ &nbsp;&nbsp; ; &nbsp;&nbsp; λ = Q/m</div><p>λ là nhiệt nóng chảy riêng (J/kg). Trong quá trình nóng chảy của chất tinh khiết ở áp suất xác định, nhiệt độ không đổi.</p>
+<h3>Hóa hơi và ngưng tụ</h3><div class="formula">Q = mL</div><p>L là nhiệt hóa hơi riêng (J/kg). Hóa hơi ở nhiệt độ không đổi cần nhiệt lượng Q = mL.</p>
+<h3>Cân bằng nhiệt</h3><div class="formula">Q<sub>thu</sub> = Q<sub>tỏa</sub></div><p>Với hai lượng nước không thất thoát nhiệt: m₁c(t − t₁) = m₂c(t₂ − t). Có thể rút gọn c nếu cùng là nước.</p>
+<h3>Dạng đồ thị nung nóng</h3><ul><li>Đoạn nhiệt độ tăng: chất nhận nhiệt và nhiệt độ thay đổi.</li><li>Đoạn nằm ngang ở nhiệt độ nóng chảy: chất đang nóng chảy, cùng tồn tại rắn và lỏng.</li><li>Sau khi nóng chảy hoàn toàn, nhiệt độ chất lỏng tăng trở lại.</li></ul></div>
+<div class="panel"><h2>3. Nguyên lí I nhiệt động lực học</h2>
+<p>Nội năng U là tổng động năng chuyển động nhiệt và thế năng tương tác của các phân tử cấu tạo nên vật.</p>
+<div class="formula">ΔU = Q + A</div><p>Theo quy ước trong đề: Q &gt; 0 khi khí nhận nhiệt; A &gt; 0 khi khí nhận công (bị nén). Nếu khí thực hiện công thì A &lt; 0.</p>
+<div class="formula">Khí nở thực hiện công A<sub>khí</sub> &gt; 0 ⇒ A = −A<sub>khí</sub><br>ΔU = Q − A<sub>khí</sub></div>
+<h3>Cách giải</h3><ol><li>Xác định hệ nhận hay tỏa nhiệt để xác định dấu Q.</li><li>Xác định khí bị nén hay nở để xác định dấu A.</li><li>Thay vào ΔU = Q + A, giữ thống nhất quy ước.</li></ol><p>Ví dụ: khí nhận 20 J nhiệt, nội năng tăng 5 J. Công khí thực hiện: A<sub>khí</sub> = Q − ΔU = 20 − 5 = 15 J.</p></div>
+<div class="panel"><h2>4. Ba định luật chất khí</h2>
+<h3>a. Định luật Boyle – quá trình đẳng nhiệt</h3><p>Nhiệt độ không đổi, lượng khí xác định.</p><div class="formula">pV = hằng số &nbsp;&nbsp; ; &nbsp;&nbsp; p₁V₁ = p₂V₂</div><p>p tăng thì V giảm. Nếu V giảm 2 lần thì p tăng 2 lần. Đồ thị p–V là hypebol; đồ thị p–T không phải đường đặc trưng của đẳng nhiệt.</p>
+<h3>b. Định luật Charles – quá trình đẳng áp</h3><p>Áp suất không đổi.</p><div class="formula">V/T = hằng số &nbsp;&nbsp; ; &nbsp;&nbsp; V₁/T₁ = V₂/T₂</div><p>V tỉ lệ thuận với T (kelvin). Đồ thị V–T là đường thẳng đi qua gốc tọa độ nếu kéo dài.</p>
+<h3>c. Định luật Gay-Lussac – quá trình đẳng tích</h3><p>Thể tích không đổi.</p><div class="formula">p/T = hằng số &nbsp;&nbsp; ; &nbsp;&nbsp; p₁/T₁ = p₂/T₂</div><p>p tỉ lệ thuận với T (kelvin). Đồ thị p–T là đường thẳng qua gốc tọa độ.</p>
+<h3>Mẹo nhận dạng</h3><ul><li>Đẳng nhiệt: T không đổi → Boyle → pV không đổi.</li><li>Đẳng áp: p không đổi → Charles → V/T không đổi.</li><li>Đẳng tích: V không đổi → Gay-Lussac → p/T không đổi.</li></ul></div>
+<div class="panel"><h2>5. Phương trình trạng thái khí lí tưởng</h2>
+<div class="formula">pV/T = hằng số (với lượng khí xác định)<br>p₁V₁/T₁ = p₂V₂/T₂</div>
+<div class="formula">pV = nRT = (m/M)RT</div><p>n là số mol; R ≈ 8,31 J/(mol.K); M là khối lượng mol. Dùng p tính bằng Pa, V bằng m³, T bằng K nếu dùng R SI.</p>
+<h3>Khi lượng khí thay đổi</h3><div class="formula">pV/T = Nk = (m/M)R</div><p>Với cùng bình có V không đổi: p tỉ lệ với NT. Nếu khí thoát ra, số mol thay đổi nên phải đưa tỉ số lượng khí vào.</p>
+<h3>Các bài toán thường gặp</h3><ul><li>Bình kín, V không đổi, không thoát khí: p₁/T₁ = p₂/T₂.</li><li>Bình hở, V không đổi và áp suất được xét: p ∝ NT.</li><li>Hai trạng thái của cùng lượng khí: dùng phương trình trạng thái tổng quát.</li><li>Bọt khí đẳng nhiệt nổi lên: p₁V₁ = p₂V₂, áp suất ngoài nước p = p₀ + ρgh.</li></ul>
+<h3>Đồ thị</h3><p>Trên đồ thị V–T của các đường đẳng áp, độ dốc tỉ lệ nghịch với áp suất: đường càng dốc thì áp suất càng nhỏ.</p></div>
+<div class="panel"><h2>6. Hướng dẫn giải các dạng vận dụng trong đề</h2>
+<h3>Dạng 1 – Pha trộn nước</h3><p>Viết nhiệt lượng nước lạnh thu vào bằng nhiệt lượng nước nóng tỏa ra. Rút gọn nhiệt dung riêng nếu cùng chất. Ví dụ đề: 20 kg nước ở 20°C pha với nước 100°C để được 50°C:</p><div class="formula">20(50−20) = m(100−50) ⇒ m = 12 kg</div>
+<h3>Dạng 2 – Khí trong bình, lốp xe hoặc ô tô</h3><p>Đổi °C sang K. Nếu V không đổi, dùng pV = NkT. Nếu áp suất và thể tích không đổi thì N tỉ lệ nghịch với T: N₂/N₁ = T₁/T₂.</p>
+<h3>Dạng 3 – Bọt khí dưới hồ</h3><p>Áp suất ở độ sâu h: p₁ = p₀ + ρgh; mặt nước p₂ = p₀. Nếu nhiệt độ không đổi: (p₀+ρgh)V₁ = p₀V₂. Thay tỉ số thể tích để tìm h.</p>
+<h3>Dạng 4 – Bình có pittông / nút bình</h3><p>Tính áp suất khí sau khi đun bằng p₂ = p₁T₂/T₁ nếu V không đổi. Khi nút vừa bắt đầu bật, lực do chênh lệch áp suất cân bằng trọng lượng: (p₂−p₀)S = mg.</p>
+<h3>Dạng 5 – Đồ thị trạng thái</h3><p>Đọc hai tọa độ p, V, T từ đồ thị rồi chọn định luật tương ứng. Nếu T không đổi dùng Boyle; nếu p không đổi dùng Charles; nếu V không đổi dùng Gay-Lussac.</p>
+<h3>Dạng 6 – Số mol, số phân tử và khối lượng khí</h3><div class="formula">pV = nRT ; n = pV/(RT)<br>N = nN<sub>A</sub> ; m = nM</div><p>Muốn tìm số phân tử oxygen khi oxygen chiếm 21% số phân tử: N<sub>O₂</sub> = 0,21N.</p>
+<h3>Dạng 7 – Nhiệt lượng và công suất thu năng lượng Mặt Trời</h3><p>Nhiệt nước cần nhận: Q = mcΔt. Năng lượng bức xạ tới trong thời gian t: E = ISt. Hiệu suất η = Q/E nên:</p><div class="formula">S = Q/(ηIt) = mcΔt/(ηIt)</div>
+<h3>Dạng 8 – Máy nén khí nhiều lần</h3><p>Tính lượng khí được bơm vào theo số lần nén. Dùng phương trình khí lí tưởng cho tổng lượng khí trong bình ở nhiệt độ cuối. Nếu mỗi nhịp đưa vào cùng trạng thái p₀,V₀,T₀ thì tổng số mol: n = N<sub>lần</sub>p₀V₀/(RT₀); sau đó p<sub>bình</sub>V<sub>bình</sub> = nRT<sub>bình</sub>.</p>
+<h3>Dạng 9 – Áp suất và lực pittông</h3><p>Nén đẳng nhiệt: p₂V₂ = p₁V₁. Lực cần thêm để giữ pittông cân bằng: F = (p₂−p₀)S, với S = πd²/4. Chú ý đề có thể yêu cầu lực tác dụng tổng cộng hay lực chênh lệch.</p>
+<h3>Dạng 10 – Hóa hơi hoàn toàn</h3><p>Nếu nước đã ở nhiệt độ sôi: Q = mL. Nếu chưa ở nhiệt độ sôi: Q = mc(t<sub>sôi</sub>−t<sub>đầu</sub>) + mL.</p>
+</div>
+</section>
+<section id="quiz" class="view hidden">
+<div class="panel"><h2>Luyện tập trắc nghiệm</h2><div class="grid">
+<div><label for="topic">Chọn chủ đề</label><select id="topic"><option value="all">Tất cả chủ đề</option><option value="gas">Các định luật & phương trình khí</option><option value="heat">Nhiệt lượng & chuyển thể</option><option value="thermo">Nhiệt động lực học</option><option value="molecular">Phân tử & khí lí tưởng</option><option value="application">Bài toán vận dụng</option></select></div>
+<div><label for="count">Số câu</label><select id="count"><option>10</option><option selected>15</option><option>20</option><option>30</option><option value="all">Tất cả câu phù hợp</option></select></div>
+<div><label for="mode">Chế độ</label><select id="mode"><option value="learn">Luyện tập – hiện giải thích ngay</option><option value="test">Kiểm tra – chấm điểm cuối bài</option></select></div>
+</div><p style="margin-top:14px"><button onclick="startQuiz()">Bắt đầu làm bài</button></p></div>
+<div id="quizbox" class="panel hidden"><div class="questiontop"><span id="qnum"></span><span id="qtopic"></span></div><div class="bar" style="margin:12px 0"><span id="qbar"></span></div><h3 id="qtext"></h3><div id="opts"></div><div id="feedback" class="feedback hidden"></div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:14px"><button class="ghost" onclick="prevQ()" id="prev">Câu trước</button><button onclick="nextQ()" id="next">Câu tiếp</button></div></div>
+<div id="result" class="panel hidden"></div>
+</section>
+<section id="mistakes" class="view hidden"><div class="panel"><h2>Những câu cần ôn lại</h2><p class="muted">Các câu bạn trả lời sai được lưu để luyện lại. Bạn có thể xóa danh sách sau khi đã ôn chắc.</p><div id="mistakeList"></div><button class="secondary" onclick="clearMistakes()">Xóa danh sách câu cần ôn</button></div></section>
+<footer>Ôn tập dựa trên đề ôn cuối kì I Vật lí 12 – mã đề 2001.</footer>
+</main>
+<script>
+const questions = [
+{t:"heat",name:"Nhiệt lượng",q:"Tỉ số Q/m khi cung cấp nhiệt để vật nóng chảy hoàn toàn ở nhiệt độ nóng chảy là đại lượng nào?",o:["Nhiệt dung riêng","Nhiệt nóng chảy riêng","Nhiệt hóa hơi riêng","Khối lượng riêng"],a:1,e:"Theo định nghĩa λ = Q/m; đơn vị J/kg."},
+{t:"molecular",name:"Cấu tạo chất",q:"Phát biểu nào đúng về chất khí?",o:["Có hình dạng và thể tích riêng","Khó nén","Không có hình dạng và thể tích riêng","Chỉ chiếm một phần bình chứa"],a:2,e:"Chất khí lan ra chiếm toàn bộ thể tích bình, không có hình dạng và thể tích riêng."},
+{t:"thermo",name:"Nhiệt động lực học",q:"Theo quy ước ΔU = Q + A, A dương khi nào?",o:["Khí thực hiện công","Khí nhận công","Khí tỏa nhiệt","Khí tăng thể tích trong mọi trường hợp"],a:1,e:"A là công mà khí nhận được; nén khí thì A > 0."},
+{t:"gas",name:"Boyle",q:"Một lượng khí biến đổi đẳng nhiệt. Hệ thức đúng là:",o:["p/T = hằng số","V/T = hằng số","pV = hằng số","p/V = hằng số"],a:2,e:"Đẳng nhiệt: T không đổi, p₁V₁ = p₂V₂."},
+{t:"gas",name:"Charles",q:"Trong quá trình đẳng áp, đại lượng nào tỉ lệ thuận với nhiệt độ tuyệt đối?",o:["Áp suất","Thể tích","Khối lượng","Mật độ phân tử nếu V không đổi"],a:1,e:"Đẳng áp: V/T = hằng số."},
+{t:"gas",name:"Gay-Lussac",q:"Một lượng khí được nung nóng trong bình kín, thể tích không đổi. Quan hệ nào đúng?",o:["p/T = hằng số","pV = hằng số","V/T = hằng số","pT = hằng số"],a:0,e:"Đẳng tích: p/T = hằng số."},
+{t:"gas",name:"Phương trình trạng thái",q:"Phương trình trạng thái cho cùng một lượng khí xác định là:",o:["p₁V₁T₁ = p₂V₂T₂","p₁V₁/T₁ = p₂V₂/T₂","p₁/T₁ = V₁/p₂","pV = RT²"],a:1,e:"pV/T không đổi với lượng khí xác định."},
+{t:"gas",name:"Đổi nhiệt độ",q:"30°C tương ứng với nhiệt độ tuyệt đối gần bằng:",o:["243 K","273 K","303 K","330 K"],a:2,e:"T = t + 273 = 303 K."},
+{t:"molecular",name:"Động năng phân tử",q:"Động năng tịnh tiến trung bình của phân tử khí lí tưởng ở nhiệt độ T là:",o:["kT/2","3kT/2","2kT/3","3kT"],a:1,e:"Wđ = 3/2 kT."},
+{t:"molecular",name:"Tốc độ phân tử",q:"Nếu nhiệt độ tuyệt đối tăng 4 lần thì tốc độ căn quân phương tăng:",o:["4 lần","2 lần","16 lần","Không đổi"],a:1,e:"v_rms tỉ lệ với √T nên tăng √4 = 2 lần."},
+{t:"molecular",name:"Áp suất khí",q:"Áp suất chất khí theo mô hình động học phân tử có dạng:",o:["p = nmv²","p = 1/3 nmv²","p = 3nmv²","p = 2nmv²"],a:1,e:"p = 1/3 n m v²_rms."},
+{t:"molecular",name:"Boltzmann",q:"Mối liên hệ giữa R, k và N_A là:",o:["R = k/N_A","R = k + N_A","R = kN_A","R = N_A/k"],a:2,e:"Một mol có N_A phân tử; R = N_Ak."},
+{t:"heat",name:"Nhiệt dung riêng",q:"Nhiệt dung riêng c cho biết nhiệt lượng cần để:",o:["Làm nóng 1 kg chất thêm 1 K","Làm nóng bất kì khối lượng chất","Làm nóng chảy 1 kg chất","Hóa hơi 1 kg chất"],a:0,e:"Định nghĩa c: Q cần thiết để 1 kg chất tăng nhiệt độ 1 K."},
+{t:"heat",name:"Hóa hơi",q:"Nhiệt lượng hóa hơi hoàn toàn khối lượng m ở nhiệt độ không đổi:",o:["Q = mcΔt","Q = mλ","Q = mL","Q = L/m"],a:2,e:"L là nhiệt hóa hơi riêng, Q = mL."},
+{t:"heat",name:"Cân bằng nhiệt",q:"Trộn 20 kg nước 20°C với nước 100°C để được 50°C. Khối lượng nước nóng cần dùng là:",o:["8 kg","10 kg","12 kg","16 kg"],a:2,e:"20(50−20) = m(100−50) ⇒ m = 12 kg."},
+{t:"thermo",name:"Nguyên lí I",q:"Khí nhận Q = 20 J, nội năng tăng 5 J. Công khí thực hiện có độ lớn là:",o:["5 J","15 J","20 J","25 J"],a:1,e:"ΔU = Q − A_khí ⇒ A_khí = 20 − 5 = 15 J."},
+{t:"application",name:"Bình kín",q:"Khí trong bình kín có thể tích không đổi, nhiệt độ tuyệt đối tăng gấp đôi. Áp suất:",o:["Giảm một nửa","Tăng gấp đôi","Tăng gấp bốn","Không đổi"],a:1,e:"Đẳng tích p/T không đổi."},
+{t:"application",name:"Bọt khí",q:"Bọt khí nổi lên mặt nước, nhiệt độ không đổi và thể tích tăng. Áp suất của bọt khí:",o:["Tăng","Giảm","Không đổi","Bằng 0"],a:1,e:"Theo Boyle, pV không đổi; V tăng thì p giảm."},
+{t:"application",name:"Áp suất thủy tĩnh",q:"Áp suất tuyệt đối của nước ở độ sâu h dưới mặt thoáng là:",o:["ρgh","p₀ − ρgh","p₀ + ρgh","p₀/ρgh"],a:2,e:"Áp suất tuyệt đối bằng áp suất khí quyển cộng áp suất do cột chất lỏng."},
+{t:"application",name:"Số mol",q:"Công thức tính số mol từ p, V, T của khí lí tưởng là:",o:["n = pV/RT","n = RT/pV","n = pRT/V","n = VRT/p"],a:0,e:"Từ pV = nRT suy ra n = pV/(RT)."},
+{t:"application",name:"Số phân tử",q:"Số phân tử trong n mol khí được tính bằng:",o:["N = n/N_A","N = nN_A","N = N_A/n","N = nR"],a:1,e:"N = nN_A."},
+{t:"application",name:"Khối lượng khí",q:"Sau khi tìm được số mol n, khối lượng khí được tính bằng:",o:["m = n/M","m = M/n","m = nM","m = nRT"],a:2,e:"m = nM, nhớ đổi M về kg/mol nếu cần khối lượng kg."},
+{t:"application",name:"Đẳng nhiệt",q:"Nén khí đẳng nhiệt để thể tích còn một nửa ban đầu. Áp suất cuối:",o:["Còn một nửa","Tăng gấp đôi","Tăng gấp bốn","Không đổi"],a:1,e:"p₁V₁ = p₂(V₁/2) ⇒ p₂ = 2p₁."},
+{t:"application",name:"Nút bình",q:"Khi nút bình vừa bật lên, lực do chênh lệch áp suất tác dụng lên nút cân bằng với:",o:["Lực đẩy Archimedes","Trọng lượng nút","Lực ma sát luôn bằng 0","Khối lượng khí"],a:1,e:"Ở ngưỡng bật: (p_trong − p_ngoài)S = mg."},
+{t:"heat",name:"Đồ thị chuyển thể",q:"Trong đồ thị nhiệt độ–thời gian, đoạn nằm ngang tại nhiệt độ nóng chảy biểu thị:",o:["Chất rắn nóng lên","Chất đang nóng chảy","Chất lỏng nóng lên","Chất đang nguội đi"],a:1,e:"Nhiệt độ không đổi trong khi chất nhận nhiệt để chuyển pha."},
+{t:"gas",name:"Đồ thị đẳng áp",q:"Trên đồ thị V–T của lượng khí xác định, đường đẳng áp là:",o:["Đường thẳng qua gốc tọa độ","Đường hypebol","Đường thẳng đứng","Đường nằm ngang"],a:0,e:"V/T = hằng số nên V tỉ lệ thuận với T (K)."},
+{t:"gas",name:"Đồ thị đẳng tích",q:"Trên đồ thị p–T của quá trình đẳng tích, đường biểu diễn là:",o:["Hypebol","Đường thẳng qua gốc tọa độ","Đường nằm ngang","Đường thẳng đứng"],a:1,e:"p/T = hằng số."},
+{t:"application",name:"Năng lượng Mặt Trời",q:"Nhiệt lượng nước nhận được khi tăng nhiệt độ Δt là:",o:["Q = mcΔt","Q = mL","Q = pV","Q = ηIt"],a:0,e:"Nước tăng nhiệt độ, chưa chuyển thể: Q = mcΔt."},
+{t:"application",name:"Hiệu suất",q:"Một bộ thu có hiệu suất η, nhận bức xạ cường độ I trên diện tích S trong thời gian t. Năng lượng có ích:",o:["E = ISt/η","E = ηISt","E = IS/(ηt)","E = ηt/(IS)"],a:1,e:"η = Q_ích/E_vào ⇒ năng lượng có ích bằng ηISt."},
+{t:"application",name:"Hóa hơi nước",q:"200 g nước đã ở 100°C được hóa hơi hoàn toàn, L = 2,26×10⁶ J/kg. Nhiệt lượng cần là:",o:["45,2 kJ","226 kJ","452 kJ","4,52 MJ"],a:2,e:"Q = mL = 0,2×2,26×10⁶ = 452 000 J = 452 kJ."},
+{t:"molecular",name:"Mật độ phân tử",q:"Khi đun nóng đẳng tích một lượng khí kín, đại lượng nào chắc chắn không đổi?",o:["Áp suất","Nhiệt độ","Mật độ phân tử","Động năng trung bình"],a:2,e:"V và số phân tử không đổi nên n = N/V không đổi."}
+];
+let quiz=[],idx=0,answers={},mode="learn",wrong=new Set(JSON.parse(localStorage.getItem("wrongV12")||"[]")),attempts=Number(localStorage.getItem("attemptsV12")||0),correct=Number(localStorage.getItem("correctV12")||0);
+function go(id){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("active",b.dataset.tab===id);b.classList.toggle("secondary",b.dataset.tab!==id)});if(id==="mistakes")renderMistakes();if(id==="home")stats()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function stats(){document.getElementById("attempted").textContent=attempts;document.getElementById("accuracy").textContent=attempts?Math.round(correct/attempts*100)+"%":"—";document.getElementById("saved").textContent=wrong.size;document.getElementById("progress").style.width=(attempts?Math.min(100,attempts/questions.length*100):0)+"%"}
+function startQuiz(){let t=document.getElementById("topic").value;mode=document.getElementById("mode").value;let pool=questions.map((q,i)=>({...q,id:i})).filter(q=>t==="all"||q.t===t);pool.sort(()=>Math.random()-.5);let n=document.getElementById("count").value;quiz=pool.slice(0,n==="all"?pool.length:Number(n));idx=0;answers={};document.getElementById("result").classList.add("hidden");document.getElementById("quizbox").classList.remove("hidden");renderQ()}
+function renderQ(){let q=quiz[idx];document.getElementById("qnum").textContent=`Câu ${idx+1}/${quiz.length}`;document.getElementById("qtopic").textContent=q.name;document.getElementById("qbar").style.width=((idx+1)/quiz.length*100)+"%";document.getElementById("qtext").textContent=q.q;let opts=document.getElementById("opts");opts.innerHTML="";q.o.forEach((s,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+s;if(answers[idx]===i)b.classList.add("selected");if(answers[idx]!==undefined&&mode==="learn"){if(i===q.a)b.classList.add("correct");else if(i===answers[idx])b.classList.add("wrong")}b.onclick=()=>choose(i);opts.appendChild(b)});let f=document.getElementById("feedback");f.classList.add("hidden");if(answers[idx]!==undefined&&mode==="learn"){f.className="feedback "+(answers[idx]===q.a?"good":"bad");f.textContent=(answers[idx]===q.a?"Chính xác! ":"Chưa đúng. ")+q.e;f.classList.remove("hidden")}document.getElementById("prev").disabled=idx===0;document.getElementById("next").textContent=idx===quiz.length-1?(mode==="test"?"Nộp bài":"Xem kết quả"):"Câu tiếp"}
+function choose(i){if(answers[idx]!==undefined)return;answers[idx]=i;let q=quiz[idx];attempts++;if(i===q.a){correct++;wrong.delete(q.id)}else wrong.add(q.id);localStorage.setItem("attemptsV12",attempts);localStorage.setItem("correctV12",correct);localStorage.setItem("wrongV12",JSON.stringify([...wrong]));renderQ()}
+function prevQ(){if(idx>0){idx--;renderQ()}}
+function nextQ(){if(idx<quiz.length-1){idx++;renderQ()}else finish()}
+function finish(){let score=quiz.filter((q,i)=>answers[i]===q.a).length;let r=document.getElementById("result");r.classList.remove("hidden");r.innerHTML=`<h2>Kết quả</h2><div class="kpi">${score}/${quiz.length} câu đúng</div><p>${Math.round(score/quiz.length*100)}% chính xác</p><div class="bar"><span style="width:${score/quiz.length*100}%"></span></div><p>${quiz.length-score} câu chưa đúng hoặc chưa trả lời. Hãy xem lại các câu cần ôn và đọc phần giải thích.</p><button onclick="startQuiz()">Làm lượt mới</button> <button class="secondary" onclick="go('mistakes')">Xem câu cần ôn</button>`;document.getElementById("quizbox").classList.add("hidden");stats()}
+function renderMistakes(){let box=document.getElementById("mistakeList");box.innerHTML="";let arr=[...wrong].map(i=>questions[i]).filter(Boolean);if(!arr.length){box.innerHTML="<p>Bạn chưa có câu trả lời sai được lưu. Hãy tiếp tục luyện tập!</p>";return}arr.forEach(q=>{let d=document.createElement("div");d.className="topic";d.style.margin="10px 0";d.innerHTML=`<b>${q.name}</b><p>${q.q}</p><p><b>Đáp án:</b> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</p><p class="muted">${q.e}</p>`;box.appendChild(d)})}
+function clearMistakes(){wrong.clear();localStorage.setItem("wrongV12","[]");renderMistakes();stats()}
+stats();
+</script>
+</body></html>
